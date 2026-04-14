@@ -28,6 +28,7 @@ filterType: string = 'all';
 setFilter(type: string) {
   this.filterType = type;
   this.applyFilters();
+
 }
 
   @Input() showAll = false;
