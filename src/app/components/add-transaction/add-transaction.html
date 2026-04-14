@@ -1,0 +1,29 @@
+<div class="form-wrapper">
+
+  <div class="form-card">
+
+  <h2> Add Transaction</h2>
+  <p class="subtitle">Track your income and expenses easily</p>
+
+  <input type="text" placeholder="Enter title" [(ngModel)]="title" />
+
+  <input type="number" placeholder="Enter amount" [(ngModel)]="amount" />
+
+  <select [(ngModel)]="type">
+    <option value="income"> Income</option>
+    <option value="expense"> Expense</option>
+  </select>
+
+  <button 
+  (click)="onSubmit()" 
+  [disabled]="!title || amount <= 0">
+  Add Transaction
+</button>
+
+<p class="helper-text">
+  Add your daily expenses or income to track your balance and manage your finances effectively. 
+</p>
+
+
+</div>
+</div>

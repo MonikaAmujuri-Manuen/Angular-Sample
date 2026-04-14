@@ -1,0 +1,95 @@
+/* PAGE */
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+/* GRID LAYOUT */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* FULL WIDTH CARD */
+.full-width {
+  grid-column: span 2;
+}
+
+/* CARD BASE */
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+
+  border: 1px solid #e2e8f0;
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+
+  transition: all 0.25s ease;
+}
+
+/* HOVER EFFECT */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* CARD HEADER */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* VIEW ALL BUTTON */
+.view-all {
+  font-size: 14px;
+  color: #6366f1;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.view-all:hover {
+  background: #eef2ff;
+}
+
+/* LOADING */
+.loading {
+  padding: 40px;
+  text-align: center;
+  color: #64748b;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: span 1;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .card {
+    padding: 16px;
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+}

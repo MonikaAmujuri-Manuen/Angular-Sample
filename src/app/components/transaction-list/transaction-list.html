@@ -1,0 +1,100 @@
+
+
+<div *ngIf="transactions.length === 0" class="empty">
+  <div class="empty-box">
+    <div class="empty-icon"></div>
+    <h3>No transactions yet</h3>
+    <p>Start by adding your first transaction</p>
+
+    <a routerLink="/add" class="empty-btn">
+      + Add Transaction
+    </a>
+  </div>
+</div>
+
+<div *ngIf="showAll"  class="filter-bar">
+
+  <!-- Search -->
+  <input
+  type="text"
+  placeholder="Search transactions..."
+  [(ngModel)]="searchText"
+  (input)="applyFilters()"
+  class="search-input"
+/>
+
+  <!-- Filter -->
+  <div class="filter-buttons">
+    <button
+      [class.active]="filterType === 'all'"
+      (click)="setFilter('all')">
+      All
+    </button>
+
+    <button
+      [class.active]="filterType === 'income'"
+      (click)="setFilter('income')">
+      Income
+    </button>
+
+    <button
+      [class.active]="filterType === 'expense'"
+      (click)="setFilter('expense')">
+      Expense
+    </button>
+  </div>
+
+</div>
+
+<!--  TRANSACTION LIST -->
+<div *ngFor="let t of transactions" class="transaction-card">
+
+  <!-- LEFT -->
+  <div class="left">
+    <strong>{{ t.title }}</strong>
+    <span>{{ t.type }}</span>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-section">
+    <span 
+      class="amount"
+      [ngClass]="t.type === 'income' ? 'income' : 'expense'">
+      ₹{{ t.amount }}
+    </span>
+
+    <div class="actions">
+      <button class="icon-btn edit" (click)="editTransaction(t)">
+        <lucide-icon name="Pencil" size="18"></lucide-icon>
+      </button>
+
+      <button class="icon-btn delete" (click)="deleteTransaction(t.id)">
+        <lucide-icon name="Trash2" size="18"></lucide-icon>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+
+<!--  MODAL OUTSIDE LOOP -->
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal">
+
+    <h3>Edit Transaction</h3>
+
+    <input [(ngModel)]="editData.title" placeholder="Title" />
+    <input [(ngModel)]="editData.amount" type="number" />
+
+    <select [(ngModel)]="editData.type">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+
+    <div class="modal-actions">
+      <button (click)="closeModal()">Cancel</button>
+      <button (click)="updateTransaction()">Update</button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<h2 class="page-title">Dashboard</h2>
+
+<div *ngIf="(transactionService.loading$ | async)" class="loading">
+  Loading...
+</div>
+
+<div *ngIf="!(transactionService.loading$ | async)">
+
+  <div class="dashboard-grid">
+
+    <!-- SUMMARY -->
+    <div class="card">
+      <app-summary></app-summary>
+    </div>
+
+    <!-- CHART -->
+    <div class="card chart-card">
+      <app-chart></app-chart>
+    </div>
+
+    <!-- TRANSACTIONS -->
+    <div class="card full-width">
+
+      <div class="card-header">
+        <h3>Transactions</h3>
+        <a routerLink="/transactions" class="view-all">View All →</a>
+      </div>
+
+      <app-transaction-list></app-transaction-list>
+
+    </div>
+
+  </div>
+
+</div>

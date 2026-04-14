@@ -1,0 +1,63 @@
+.summary-container {
+  display: flex;
+  gap: 12px;
+}
+
+.box {
+  flex: 1;
+  background: #f8fafc;   /* subtle difference */
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+
+  border: 1px solid #e2e8f0;
+}
+
+.income-box {
+  border-left: 4px solid #22c55e;
+}
+
+.expense-box {
+  border-left: 4px solid #ef4444;
+}
+
+.balance-box {
+  border-left: 4px solid #3b82f6;
+}
+.box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.box h2 {
+  font-size: 16px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.summary-card {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+
+  border: 1px solid #e2e8f0;
+  transition: 0.2s;
+}
+
+.summary-card:hover {
+  transform: scale(1.03);
+}
+
+/* COLORS */
+.income {
+  border-left: 4px solid #22c55e;
+}
+
+.expense {
+  border-left: 4px solid #ef4444;
+}
+
+.balance {
+  border-left: 4px solid #3b82f6;
+}
